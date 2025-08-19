@@ -1,0 +1,2 @@
+
+using from './contractdetailsapproval/annotations';
