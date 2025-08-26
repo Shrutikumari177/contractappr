@@ -69,11 +69,12 @@
                                             <DisplayListItem id="IdPubNomContractContractValidity" label="Contract Valid To :" value="{contDataModel>/Valid_To_Cont}" visible="true" />
                                         </List>
                                     </VBox>
+                                    
                                 </f:content>
                             </f:SimpleForm>
                             <HBox id="IDPubNomButtonHbox" class="sapUiTinyMarginTop" justifyContent="End">
-                                <Button id="IdPubNomSubmitButton" text="Approve" class="sapUiTinyMarginBegin" type="Accept" press="createNomination" />
-                                <Button id="IdPubNomSimulateButton" text="Reject" type="Reject" class="sapUiTinyMarginBegin" press="Onsimulate" />
+                                <Button id="IdPubNomSubmitButton" text="Approve" class="sapUiTinyMarginBegin" type="Accept" press="AcceptContract" />
+                                <Button id="IdPubNomSimulateButton" text="Reject" type="Reject" class="sapUiTinyMarginBegin" press="RejectContract" />
                             </HBox>
                         </Panel>
                     </Page>
@@ -130,8 +131,8 @@
 
 
                 <HBox id="mobileButtonContainer" class="sapUiTinyMarginTop" justifyContent="End">
-                    <Button id="mobileApproveButton" text="Approve" class="sapUiMediumMarginBottom sapUiFullWidth sapUiTinyMarginBegin" type="Accept" press="createNomination" />
-                    <Button id="mobileRejectButton" text="Reject" type="Reject" class="sapUiFullWidth sapUiTinyMarginBegin" press="Onsimulate" />
+                    <Button id="mobileApproveButton" text="Approve" class="sapUiMediumMarginBottom sapUiFullWidth sapUiTinyMarginBegin" type="Accept" press="onAccept" />
+                    <Button id="mobileRejectButton" text="Reject" type="Reject" class="sapUiFullWidth sapUiTinyMarginBegin" press="onReject" />
                 </HBox>
             </Panel>
         </VBox>

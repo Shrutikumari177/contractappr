@@ -10,5 +10,9 @@ sap.ui.define([
                 const contractAppr = this.getOwnerComponent().getRouter();
                 contractAppr.navTo("RouteContractApproval");
             },
+            onContractApprovalList: function () {
+                const contractApprList = this.getOwnerComponent().getRouter();
+                contractApprList.navTo("RouteContractApprovalList");
+            },
     });
 });

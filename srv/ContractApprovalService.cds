@@ -10,6 +10,7 @@ service ContractApprovalService {
 
     function getContractByCustomer(SoldToParty : String)                                                           returns array of String;
     function getContractDetail(Vbeln : String, Material : String, Redelivery_Point : String)                          returns array of String;
+    function getAllcontractData() returns array of String;
 
 
 

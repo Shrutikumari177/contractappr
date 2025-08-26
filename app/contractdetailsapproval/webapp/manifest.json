@@ -105,6 +105,13 @@
           "target": [
             "TargetContractApproval"
           ]
+        },
+        {
+          "name": "RouteContractApprovalList",
+          "pattern": "contractApprList",
+          "target": [
+            "TargetContractApprovalList"
+          ]
         }
       ],
       "targets": {
@@ -115,6 +122,10 @@
         "TargetContractApproval": {
           "id": "contractApproval",
           "name": "contractApproval"
+        },
+        "TargetContractApprovalList": {
+          "id": "contractApprovalList",
+          "name": "contractApprovalList"
         }
       }
     },

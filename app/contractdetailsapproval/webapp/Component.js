@@ -13,9 +13,15 @@ sap.ui.define([
         },
 
         init() {
-            // call the base component's init function
             UIComponent.prototype.init.apply(this, arguments);
+            var oApprovalModel =  new sap.ui.model.json.JSONModel({ approvals: [] });
 
+            let saved = localStorage.getItem("approvals");
+            if (saved) {
+                oApprovalModel.setProperty("/approvals", JSON.parse(saved));
+            }
+
+            this.setModel(oApprovalModel, "approvalModel");
             // set the device model
             this.setModel(models.createDeviceModel(), "device");
 

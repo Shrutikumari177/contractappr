@@ -1,9 +1,9 @@
 const cds = require('@sap/cds');
 
 module.exports = async (srv) => {
-     const externalService = await cds.connect.to('GMS_CONFIG');
+    const externalService = await cds.connect.to('GMS_CONFIG');
 
-      srv.on('READ', 'serviceProfileParametersItems', async (req) => {
+    srv.on('READ', 'serviceProfileParametersItems', async (req) => {
         try {
             const query = SELECT.from('serviceProfileParametersItems');
 
@@ -36,6 +36,37 @@ module.exports = async (srv) => {
     const GMSNOMINATIONS_SRV = await cds.connect.to("GMSNOMINATIONS_SRV");
     srv.on('READ', 'xGMSxFETCHNOMINATION', req => GMSNOMINATIONS_SRV.run(req.query));
 
+
+    srv.on('getAllcontractData', async (req) => {
+        const GMSData = await GMSNOMINATIONS_SRV.run(
+            SELECT.from('xGMSxFETCHNOMINATION').columns(
+                'Vbeln', 'Item', 'Material', 'Redelivery_Point',
+                'Redelivery_Dcq', 'Contracttype', 'Auart'
+            )
+        );
+
+        const unique = [];
+        const seen = new Set();
+
+        for (const row of GMSData) {
+            if (!seen.has(row.Vbeln)) {
+                seen.add(row.Vbeln);
+                unique.push(row);
+            }
+        }
+
+        unique.sort((a, b) => {
+            if (a.Contracttype === "S" && b.Contracttype !== "S") return -1;
+            if (a.Contracttype !== "S" && b.Contracttype === "S") return 1;
+
+            return Number(b.Vbeln) - Number(a.Vbeln);
+        });
+
+        return unique;
+    });
+
+
+    
     srv.on('getContractDetail', async (req) => {
         const { Vbeln, Material, Redelivery_Point } = req.data;
         const clean = (val) => typeof val === 'string' ? val.trim().replace(/^['"]|['"]$/g, '') : val;
@@ -285,7 +316,7 @@ module.exports = async (srv) => {
 
 
             const query = SELECT.from('xGMSxFETCHNOMINATION')
-                .columns('Vbeln', 'Contract_Description','Material','Redelivery_Point')
+                .columns('Vbeln', 'Contract_Description', 'Material', 'Redelivery_Point')
                 .where({
                     SoldToParty: SoldToParty,
 
@@ -296,7 +327,7 @@ module.exports = async (srv) => {
 
             const uniqueResults = [...new Map(resultRes.map(item => [item.Vbeln, item])).values()];
 
-           
+
             return uniqueResults;
 
         } catch (error) {

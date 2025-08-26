@@ -91,7 +91,7 @@ sap.ui.define(["sap/ui/core/Fragment","sap/ui/model/Filter","sap/ui/model/Filter
                 .map(([key, val]) => `${key}='${val}'`)
                 .join(",");
         } else {
-            // Single parameter
+            
             keyPredicate = `${paramOrKey}='${value}'`;
         }
     

@@ -39,8 +39,8 @@
             <GenericTile
                 id="_IDGenGenericTile2"
                 class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
-                header="Contract Pending Approval List "
-                press="publishReNom"
+                header="Contract Approval Status List "
+                press="onContractApprovalList"
             >
                 <TileContent id="_IDGenTileContent2">
                     <ImageContent

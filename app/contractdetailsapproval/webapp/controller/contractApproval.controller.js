@@ -11,6 +11,8 @@ sap.ui.define([
             this._checkDeviceType();
         },
 
+
+
         _checkDeviceType: function () {
 
             if (Device.system.phone) {
@@ -129,15 +131,52 @@ sap.ui.define([
             this.byId("mobileContractListPanel").setVisible(false);
             this.byId("mobileContractDetailPanel").setVisible(true);
         },
+       _onApproveReject: function (sStatus) {
+    let oModel = this.getOwnerComponent().getModel("approvalModel");
+    let sVbeln = this.getView().getModel("contDataModel").getProperty("/Vbeln");
 
-        createNomination: function () {
+    if (!sVbeln) {
+        sap.m.MessageToast.show("No contract selected");
+        return;
+    }
 
-            sap.m.MessageToast.show("Contract approved successfully!");
+    let aApprovals = oModel.getProperty("/approvals") || [];
+    let oExisting = aApprovals.find(item => item.Vbeln === sVbeln);
+
+    if (oExisting) {
+        oExisting.Status = sStatus;
+    } else {
+        aApprovals.push({ Vbeln: sVbeln, Status: sStatus });
+    }
+
+    oModel.setProperty("/approvals", aApprovals);
+
+    localStorage.setItem("approvals", JSON.stringify(aApprovals));
+     sap.ui.getCore().getEventBus().publish("Approvals", "Updated");
+
+    console.log("Updated Global Approvals:", oModel.getData());
+    sap.m.MessageToast.show(`Contract ${sStatus}!`);
+},
+
+        AcceptContract: function () {
+            this._onApproveReject("Approved");
         },
 
-        Onsimulate: function () {
+        RejectContract: function () {
+            this._onApproveReject("Rejected");
+        },
 
-            sap.m.MessageToast.show("Contract rejected!");
+        onAccept: function () {
+            this._onApproveReject("Approved");
+        },
+
+        onReject: function () {
+            this._onApproveReject("Rejected");
         }
+
+
+
+
+
     });
 });

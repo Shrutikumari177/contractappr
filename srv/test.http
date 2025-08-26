@@ -3,3 +3,6 @@ GET http://localhost:4004/odata/v4/contract-approval/getContractByCustomer?SoldT
 
 ###
 GET http://localhost:4004/odata/v4/contract-approval/getContractDetail?Vbeln='40001220'&Material='2000000066'&Redelivery_Point='C1100003'
+
+####
+GET http://localhost:43697/odata/v4/contract-approval/getAllcontractData
