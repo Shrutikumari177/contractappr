@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],t=>{"use strict";return t.extend("com.ingenx.contractapproval.contractdetailsapproval.controller.Home",{onInit(){},onContractApproval:function(){const t=this.getOwnerComponent().getRouter();t.navTo("RouteContractApproval")},onContractApprovalList:function(){const t=this.getOwnerComponent().getRouter();t.navTo("RouteContractApprovalList")}})});
+//# sourceMappingURL=Home.controller.js.map

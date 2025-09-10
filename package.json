@@ -10,6 +10,7 @@
     "@sap-cloud-sdk/http-client": "^3",
     "@sap-cloud-sdk/resilience": "^3.26.4",
     "@sap/cds": "^9",
+    "@sap/xssec": "^4",
     "express": "^4"
   },
   "engines": {
@@ -17,13 +18,22 @@
   },
   "devDependencies": {
     "@cap-js/cds-types": "^0.13.0",
-    "@cap-js/sqlite": "^2"
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9.3.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-contractdetailsapproval": "cds watch --open contractdetailsapproval/webapp/index.html?sap-ui-xx-viewCache=false"
+    "watch-contractdetailsapproval": "cds watch --open contractdetailsapproval/webapp/index.html?sap-ui-xx-viewCache=false",
+    "undeploy": "cf undeploy ContractApproval --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
   },
   "cds": {
+    "server": {
+      "index": true
+    },
     "requires": {
       "GMSNOMINATIONS_SRV": {
         "kind": "odata-v2",
@@ -49,7 +59,11 @@
         "credentials": {
           "destination": "GMS_CONFIG_SRV"
         }
-      }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "connectivity": true
     }
   }
 }

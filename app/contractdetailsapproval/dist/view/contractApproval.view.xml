@@ -1,0 +1,140 @@
+<mvc:View xmlns:l="sap.ui.layout"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:ndc="sap.ndc" controllerName="com.ingenx.contractapproval.contractdetailsapproval.controller.contractApproval"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:tnt="sap.tnt">
+    <Page id="contractApprPage" showHeader="false">
+        <tnt:ToolHeader id="contractAppr_toolheader" class="sapUiTinyMargin">
+            <Title id="contractAppr_Title" textAlign="Center" text="Contract Approval" wrapping="false" class="page_title">
+                <layoutData>
+                    <OverflowToolbarLayoutData id="contractAppr_OverflowToolbarLayoutData" priority="Disappear" />
+                </layoutData>
+            </Title>
+            <ToolbarSpacer id="contractAppr_ToolbarSpacer1" />
+        </tnt:ToolHeader>
+
+        <l:ResponsiveSplitter id="contractAppr_ResponsiveSplitter" defaultPane="default" class="contractApprLayout sapUiHideOnPhone">
+            <l:PaneContainer id="contractAppr_PaneContainer" resize=".onRootContainerResize" orientation="Horizontal">
+
+                <l:SplitPane requiredParentWidth="400" id="contractAppr_SplitPane1">
+                    <l:layoutData>
+                        <l:SplitterLayoutData id="contractAppr_SplitterLayoutData" size="25%" class="listArea" />
+                    </l:layoutData>
+                    <Panel id="contractAppr_OCPanel" headerText="Contracts" height="auto" stickyHeader="true">
+                           <Input
+                                id="IdPubNomContractDescInput"
+                                width="100%"
+                                value=""
+                                liveChange=".onContDescLiveChange"
+                                placeholder="Search Contract"
+                            />
+                        <List id="contractAppr_contractList" growing="true" growingThreshold="5" items="{path: 'newModelForContracts>/data',sorter: [{path: 'Vbeln',descending: true}]}">
+                            <ObjectListItem id="IdPubNomContractListItem" title="Contract Number: {newModelForContracts>Vbeln}" type="Navigation" press="onSelectContract">
+                                <ObjectAttribute id="IdPubNomContractDescAttr" text="Contract Desc. : {newModelForContracts>Contract_Description}" />
+                            </ObjectListItem>
+                        </List>
+                    </Panel>
+                </l:SplitPane>
+
+                <l:SplitPane requiredParentWidth="400" id="contractAppr_SplitPane2">
+                    <l:layoutData>
+                        <l:SplitterLayoutData id="IdPubNomDetailSplitterelayout" size="auto" />
+                    </l:layoutData>
+                    <Page title="Contract Details" id="IdPubNomDetailsPage" titleAlignment="Center" class="splitpanePage">
+                        <Panel id="IdPubNomDetailsFormPanel" class="sapUiSmallMarginBottom">
+                            <f:SimpleForm id="IdPubNomSimpleForm" editable="false" layout="ResponsiveGridLayout" class="formClass">
+                                <f:content>
+                                    <VBox id="IdPubNomStaticContent">
+                                        <List id="IdPubNomStaticList">
+                                            <DisplayListItem id="IdPubNomContractID" label="Contract ID:" value="{contDataModel>/Vbeln}" />
+                                            <DisplayListItem id="IdPubNomcontractTypeID" label="Contract Type :" value="{contDataModel>/Auart}" />
+                                            <DisplayListItem id="IdPubNomMaterialID" label="Material:" value="{contDataModel>/Material}" />
+                                            <DisplayListItem id="IdPubNomUomID" label="UOM:" value="{contDataModel>/UOM}" />
+
+                                            <DisplayListItem id="IdPubNomContrtDPDCQ" label="Delivery Point:" value="{contDataModel>/Delivery_Point}" visible="false" />
+                                            <DisplayListItem id="IdPubNomContractDPDCQ" label="DP DCQ:" value="{contDataModel>/Delivery_Dcq}" visible="false" />
+                                            <DisplayListItem id="IdPubNomContractContractValidityDrom" label="Contract Valid From :" value="{contDataModel>/Valid_From_Cont}" visible="true" />
+
+                                        </List>
+                                    </VBox>
+                                    <VBox id="IdPubNomDynamicContent">
+                                        <List id="IdPubNomStaticListfinal" visible="true">
+                                            <DisplayListItem id="IdPubNomContractRPD" label="Redelivery Point:" value="{contDataModel>/Redelivery_Point}" visible="true" />
+
+                                            <DisplayListItem id="IdPubNomContractRPDCQ" label="RDP DCQ:" value="{contDataModel>/Redelivery_Dcq}" visible="true" />
+                                            <DisplayListItem id="IdPubNomContractDesc" label="Contract Desc:" value="{contDataModel>/Contract_Description}" />
+                                            <DisplayListItem id="IdPubNomContractContractValidity" label="Contract Valid To :" value="{contDataModel>/Valid_To_Cont}" visible="true" />
+                                        </List>
+                                    </VBox>
+                                    
+                                </f:content>
+                            </f:SimpleForm>
+                            <HBox id="IDPubNomButtonHbox" class="sapUiTinyMarginTop" justifyContent="End">
+                                <Button id="IdPubNomSubmitButton" text="Approve" class="sapUiTinyMarginBegin" type="Accept" press="AcceptContract" />
+                                <Button id="IdPubNomSimulateButton" text="Reject" type="Reject" class="sapUiTinyMarginBegin" press="RejectContract" />
+                            </HBox>
+                        </Panel>
+                    </Page>
+                </l:SplitPane>
+            </l:PaneContainer>
+        </l:ResponsiveSplitter>
+
+      
+        <VBox id="mobileLayout" class="sapUiShowOnPhone sapUiHideOnTablet sapUiHideOnDesktop">
+
+          
+            <Panel id="mobileContractListPanel" headerText="Contracts" height="auto" class="sapUiFullWidth">
+            <Input
+                                id="IdPubNoContractDescInput"
+                                width="100%"
+                                value=""
+                                liveChange=".onContDescLiveChange"
+                                placeholder="Search Contract"
+                            />
+                <List id="mobileContractList" growing="true" growingThreshold="5" items="{path: 'newModelForContracts>/data',sorter: [{path: 'Vbeln',descending: true}]}">
+                    <ObjectListItem id="mobileContractListItem" title="Contract Number: {newModelForContracts>Vbeln}" type="Navigation" press="onMobileSelectContract">
+                        <ObjectAttribute id="mobileContractDescAttr" text="Contract Desc. : {newModelForContracts>Contract_Description}" />
+                    </ObjectListItem>
+                </List>
+            </Panel>
+
+            <!-- Mobile Contract Details View (Initially Hidden) -->
+            <Panel id="mobileContractDetailPanel" class="sapUiFullWidth" visible="false">
+                <Toolbar id="mobileDetailToolbar">
+                    <Button id="mobileBackButton" icon="sap-icon://nav-back" press="onMobileBackToList" />
+                    <ToolbarSpacer />
+                    <Title id="mobileDetailTitle" text="Contract Details" level="H3" />
+                </Toolbar>
+
+                <f:SimpleForm id="mobileDetailForm" editable="false" layout="ResponsiveGridLayout" class="formClass ">
+                    <f:content>
+                        <VBox id="mobileStaticContent" class="sapUiMediumMarginBottom">
+                            <List id="mobileStaticList">
+                                <DisplayListItem id="mobileContractID" label="Contract ID:" value="{contDataModel>/Vbeln}" />
+                                <DisplayListItem id="mobileContractTypeID" label="Contract Type:" value="{contDataModel>/Auart}" />
+                                <DisplayListItem id="mobileMaterialID" label="Material:" value="{contDataModel>/Material}" />
+                                <DisplayListItem id="mobileUomID" label="UOM:" value="{contDataModel>/UOM}" />
+                                <DisplayListItem id="mobileContractValidFrom" label="Contract Valid From:" value="{contDataModel>/Valid_From_Cont}" />
+                                <DisplayListItem id="mobileRedeliveryPoint" label="Redelivery Point:" value="{contDataModel>/Redelivery_Point}" />
+                                <DisplayListItem id="mobileRDPDCQ" label="RDP DCQ:" value="{contDataModel>/Redelivery_Dcq}" />
+                                <DisplayListItem id="mobileContractDesc" label="Contract Desc:" value="{contDataModel>/Contract_Description}" />
+                                <DisplayListItem id="mobileContractValidTo" label="Contract Valid To:" value="{contDataModel>/Valid_To_Cont}" />
+                                <DisplayListItem id="IdPubNomConttDPDCQ" label="Delivery Point:" value="{contDataModel>/Delivery_Point}" visible="false" />
+                                <DisplayListItem id="IdPubNomContrctDPDCQ" label="DP DCQ:" value="{contDataModel>/Delivery_Dcq}" visible="false" />
+                            </List>
+                        </VBox>
+                    </f:content>
+                </f:SimpleForm>
+
+
+                <HBox id="mobileButtonContainer" class="sapUiTinyMarginTop" justifyContent="End">
+                    <Button id="mobileApproveButton" text="Approve" class="sapUiMediumMarginBottom sapUiFullWidth sapUiTinyMarginBegin" type="Accept" press="onAccept" />
+                    <Button id="mobileRejectButton" text="Reject" type="Reject" class="sapUiFullWidth sapUiTinyMarginBegin" press="onReject" />
+                </HBox>
+            </Panel>
+        </VBox>
+    </Page>
+</mvc:View>

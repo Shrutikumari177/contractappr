@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],r=>{"use strict";return r.extend("com.ingenx.contractapproval.contractdetailsapproval.controller.App",{onInit(){}})});
+//# sourceMappingURL=App.controller.js.map
