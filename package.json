@@ -63,7 +63,43 @@
       "[production]": {
         "auth": "xsuaa"
       },
-      "connectivity": true
+      "connectivity": true,
+      "ZTRACKTRACE_VALUEHELP_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ZTRACKTRACE_VALUEHELP_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "Ingenx_OData_SAP",
+            "path": "/sap/opu/odata/sap/ZTRACKTRACE_VALUEHELP_SRV"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "SandboxPO",
+            "path": "/sap/opu/odata/sap/ZTRACKTRACE_VALUEHELP_SRV"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "Z_PURCHASEHEADER_CDS": {
+        "kind": "odata-v2",
+        "model": "srv/external/Z_PURCHASEHEADER_CDS",
+        "[production]": {
+          "credentials": {
+            "destination": "Ingenx_OData_SAP",
+            "path": "/sap/opu/odata/sap/Z_PURCHASEHEADER_CDS"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "SandboxPO",
+            "path": "/sap/opu/odata/sap/Z_PURCHASEHEADER_CDS"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      }
     }
   }
 }

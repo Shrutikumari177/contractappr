@@ -1,0 +1,178 @@
+<mvc:View xmlns:l="sap.ui.layout"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    controllerName="com.ingenx.contractapproval.contractdetailsapproval.controller.POApproval">
+
+    <Page id="contractApprPage" showHeader="false">
+        <tnt:ToolHeader>
+            <Title text="Purchase Order Approval" class="page_title" />
+            <ToolbarSpacer />
+        </tnt:ToolHeader>
+
+        <l:ResponsiveSplitter defaultPane="default" class="contractApprLayout sapUiHideOnPhone">
+            <l:PaneContainer orientation="Horizontal">
+
+                <!-- Left: Purchase Order List -->
+                <l:SplitPane requiredParentWidth="400">
+                    <l:layoutData>
+                        <l:SplitterLayoutData size="25%" class="listArea" />
+                    </l:layoutData>
+                    <Panel headerText="Purchase Orders" height="auto" stickyHeader="true">
+                        <Input width="100%" liveChange=".onContDescLiveChange" placeholder="Search PO/Vendor" />
+                        <List id="contractAppr_contractList"
+                              growing="true" growingThreshold="7"
+                              items="{path: 'newModelForContracts>/data', sorter: [{path: 'PurchaseOrder',descending: true}]}">
+                            <ObjectListItem title="PO: {newModelForContracts>PurchaseOrder}"
+                                            type="Navigation"
+                                            press="onSelectContract">
+                                                 <ObjectAttribute id="IdPubNomContractDescAttr" text="Vendor : {newModelForContracts>VendorName}" />
+                            </ObjectListItem>
+
+                        </List>
+                    </Panel>
+                </l:SplitPane>
+
+                <!-- Right: Details -->
+                <l:SplitPane requiredParentWidth="400">
+                    <l:layoutData>
+                        <l:SplitterLayoutData size="auto" />
+                    </l:layoutData>
+                    <Page title="Purchase Order Details" titleAlignment="Center" class="splitpanePage">
+
+                        <!-- Tabs -->
+                        <IconTabBar id="poDetailTabBar" expandable="false" class="sapUiResponsiveContentPadding">
+                            <items>
+
+                                <!-- Header Info -->
+                                <IconTabFilter text="Header Info" key="header" icon="sap-icon://document">
+                                    <VBox class="sapUiSmallMargin">
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Purchase Order:" width="200px"/><Text text="{contDataModel>/PurchasingDocumentNumber}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Company Code:" width="200px"/><Text text="{contDataModel>/CompanyCode}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="PO Category:" width="200px"/><Text text="{contDataModel>/PurchasingDocumentCategory}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="PO Type:" width="200px"/><Text text="{contDataModel>/purchasOrderType}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Created On:" width="200px"/><Text text="{contDataModel>/Aedat}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Created By:" width="200px"/><Text text="{contDataModel>/Ernam}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Vendor:" width="200px"/><Text text="{contDataModel>/Vendor}" /></HBox>
+                                    </VBox>
+                                </IconTabFilter>
+
+                                <!-- Item Details -->
+                                <IconTabFilter text="Item Details" key="item" icon="sap-icon://product">
+                                    <VBox class="sapUiSmallMargin">
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Item Number:" width="200px"/><Text text="{contDataModel>/ItemNumber}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Material:" width="200px"/><Text text="{contDataModel>/MaterialNumber}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Plant:" width="200px"/><Text text="{contDataModel>/Plant}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Storage Location:" width="200px"/><Text text="{contDataModel>/StorageLocation}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Quantity:" width="200px"/><Text text="{contDataModel>/PoQuantity}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Unit:" width="200px"/><Text text="{contDataModel>/Unit}" /></HBox>
+                                    </VBox>
+                                </IconTabFilter>
+
+                                <!-- Pricing -->
+                                <IconTabFilter text="Pricing" key="pricing" icon="sap-icon://sales-order">
+                                    <VBox class="sapUiSmallMargin">
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Net Price:" width="200px"/><Text text="{contDataModel>/Netprice}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Tax Amount:" width="200px"/><Text text="{contDataModel>/Taxamount}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Net Order Value:" width="200px"/><Text text="{contDataModel>/NetOdrerValue}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Discounted Net Order:" width="200px"/><Text text="{contDataModel>/DisCountedNetOdrer}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Discounted Net Round:" width="200px"/><Text text="{contDataModel>/DisCountedNetRound}" /></HBox>
+                                    </VBox>
+                                </IconTabFilter>
+
+                                <!-- Delivery -->
+                                <IconTabFilter text="Delivery" key="delivery" icon="sap-icon://shipping-status">
+                                    <VBox class="sapUiSmallMargin">
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Delivery Date:" width="200px"/><Text text="{contDataModel>/DeliveryDate}" /></HBox>
+                                    </VBox>
+                                </IconTabFilter>
+
+                            </items>
+                        </IconTabBar>
+
+                        <!-- Global Approve/Reject -->
+                        <footer>
+                            <OverflowToolbar>
+                                <ToolbarSpacer />
+                                <Button text="Approve" type="Accept" press="AcceptContract" />
+                                <Button text="Reject" type="Reject" press="RejectContract" />
+                            </OverflowToolbar>
+                        </footer>
+                    </Page>
+                </l:SplitPane>
+            </l:PaneContainer>
+        </l:ResponsiveSplitter>
+
+        <!-- Mobile Layout -->
+        <VBox id="mobileLayout" class="sapUiShowOnPhone sapUiHideOnTablet sapUiHideOnDesktop">
+            <Panel id="mobileContractListPanel" headerText="Purchase Orders" class="sapUiFullWidth">
+                <Input width="100%" liveChange=".onContDescLiveChange" placeholder="Search PO/Vendo" />
+                <List id="mobileContractList"
+                      items="{path: 'newModelForContracts>/data', sorter: [{path: 'PurchaseOrder',descending: true}]}">
+                    <ObjectListItem title="PO:{newModelForContracts>PurchaseOrder}"
+                                    type="Navigation"
+                                    press="onMobileSelectContract">
+                                      <ObjectAttribute id="IdPubNomConactDescAttr" text="Vendor : {newModelForContracts>VendorName}" />
+                            </ObjectListItem>
+                </List>
+            </Panel>
+
+            <Panel id="mobileContractDetailPanel" class="sapUiFullWidth" visible="false">
+                <Toolbar>
+                    <Button icon="sap-icon://nav-back" press="onMobileBackToList" />
+                   
+                    <Title text="Purchase Order Details" level="H3" />
+                </Toolbar>
+
+                <IconTabBar expandable="false" class="sapUiResponsiveContentPadding">
+                    <items>
+                        <!-- Header Info -->
+                        <IconTabFilter text="Header Info" icon="sap-icon://document">
+                            <VBox class="sapUiSmallMargin">
+                              <HBox class="sapUiSmallMarginBottom"><Label text="Purchase Order:" width="200px"/><Text text="{contDataModel>/PurchasingDocumentNumber}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Company Code:" width="200px"/><Text text="{contDataModel>/CompanyCode}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="PO Category:" width="200px"/><Text text="{contDataModel>/PurchasingDocumentCategory}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="PO Type:" width="200px"/><Text text="{contDataModel>/purchasOrderType}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Created On:" width="200px"/><Text text="{contDataModel>/Aedat}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Created By:" width="200px"/><Text text="{contDataModel>/Ernam}" /></HBox>
+                                        <HBox class="sapUiSmallMarginBottom"><Label text="Vendor:" width="200px"/><Text text="{contDataModel>/Vendor}" /></HBox>
+                                    </VBox>
+                        </IconTabFilter>
+
+                        <!-- Item Details -->
+                        <IconTabFilter text="Item Details" icon="sap-icon://product">
+                            <VBox class="sapUiSmallMargin">
+                                <HBox class="sapUiSmallMarginBottom sapUiTinyMarginTop"><Label text="Material:" width="200px"/><Text text="{contDataModel>/MaterialNumber}" /></HBox>
+                                <HBox class="sapUiSmallMarginBottom"><Label text="Plant:" width="200px"/><Text text="{contDataModel>/Plant}" /></HBox>
+                                <HBox class="sapUiSmallMarginBottom"><Label text="Quantity:" width="200px"/><Text text="{contDataModel>/PoQuantity}" /></HBox>
+                                <HBox class="sapUiSmallMarginBottom"><Label text="Unit:" width="200px"/><Text text="{contDataModel>/Unit}" /></HBox>
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- Pricing -->
+                        <IconTabFilter text="Pricing" icon="sap-icon://sales-order">
+                            <VBox class="sapUiSmallMargin">
+                                <HBox class="sapUiSmallMarginBottom sapUiTinyMarginTop"><Label text="Net Price:" width="200px"/><Text text="{contDataModel>/Netprice}" /></HBox>
+                                <HBox class="sapUiSmallMarginBottom"><Label text="Net Order Value:" width="200px"/><Text text="{contDataModel>/NetOdrerValue}" /></HBox>
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- Delivery -->
+                        <IconTabFilter text="Delivery" icon="sap-icon://shipping-status">
+                            <VBox class="sapUiSmallMargin">
+                                <HBox class="sapUiSmallMarginBottom sapUiTinyMarginTop"><Label text="Delivery Date:" width="200px"/><Text text="{contDataModel>/DeliveryDate}" /></HBox>
+                            </VBox>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+
+                <!-- Mobile buttons -->
+                <HBox class="sapUiTinyMarginTop" justifyContent="End">
+                      
+                    <Button text="Approve" type="Accept" press="onAccept" />
+                    <Button class="sapUiTinyMarginBegin" text="Reject" type="Reject" press="onReject" />
+                </HBox>
+            </Panel>
+        </VBox>
+    </Page>
+</mvc:View>

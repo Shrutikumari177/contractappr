@@ -9,7 +9,7 @@
             <Title
                 id="IdSalesNominationDash"
                 textAlign="Center"
-                text="Contract Approval Dashboard"
+                text="Purchase Order Approval Dashboard"
                 wrapping="false"
                 width="100%"
                 level="H1"
@@ -27,6 +27,7 @@
                 class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
                 header="Contract Approval"
                 press="onContractApproval"
+                visible="false"
             >
                 <TileContent id="_IDGenTileContent1">
                     <ImageContent
@@ -35,20 +36,34 @@
                     />
                 </TileContent>
             </GenericTile>
+            <GenericTile
+                id="_IDGenGenercTile2"
+                class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
+                header="Purchase Order Approval "
+                press="onPOApproval"
+            >
+                <TileContent id="_IDGenTileCntent2">
+                    <ImageContent
+                        id="_IDGenImageContet2"
+                        src="sap-icon://bbyd-active-sales"
+                    />
+                </TileContent>
+            </GenericTile>
 
             <GenericTile
                 id="_IDGenGenericTile2"
                 class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
-                header="Contract Approval Status List "
+                header="Purchase Order Approval Status List "
                 press="onContractApprovalList"
             >
                 <TileContent id="_IDGenTileContent2">
                     <ImageContent
                         id="_IDGenImageContent2"
-                        src="sap-icon://clinical-order"
+                        src="sap-icon://approvals"
                     />
                 </TileContent>
             </GenericTile>
+            
 
                     </content>
     </Page>

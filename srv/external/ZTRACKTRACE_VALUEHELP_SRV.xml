@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0"
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+    xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+    xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZTRACKTRACE_VALUEHELP_SRV" xml:lang="en" sap:schema-version="1"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="zbatch_grType" sap:label="batch gr track" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Prod"/>
+                </Key>
+                <Property Name="Prod" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="Order" sap:quickinfo="Order Number"/>
+                <Property Name="Batchno" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Batch" sap:quickinfo="Batch Number"/>
+            </EntityType>
+            <EntityType Name="zcompanycode_valueType" sap:label="Company code" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ComanyCode"/>
+                </Key>
+                <Property Name="ComanyCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="CompanyDescription" Type="Edm.String" MaxLength="25" sap:label="Company Name" sap:quickinfo="Name of Company Code or Company"/>
+                <Property Name="spras" Type="Edm.String" MaxLength="2" sap:label="Language Key"/>
+                <Property Name="Country" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Country Key"/>
+                <Property Name="City" Type="Edm.String" MaxLength="25" sap:label="City"/>
+            </EntityType>
+            <EntityType Name="zcustomer_sotrackType" sap:label="customer valuehelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Kunnr"/>
+                </Key>
+                <Property Name="Kunnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Customer" sap:quickinfo="Customer Number"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="35" sap:label="Name" sap:quickinfo="Name 1"/>
+            </EntityType>
+            <EntityType Name="zdistchannel_sotrackType" sap:label="Dist channel Valehelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DistChannel"/>
+                </Key>
+                <Property Name="DistChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+            </EntityType>
+            <EntityType Name="Zdivision_sotrackType" sap:label="Division valuehelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Division"/>
+                </Key>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+            </EntityType>
+            <EntityType Name="Zdoctype_tracktraceType" sap:label="Document Type" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DocType"/>
+                    <PropertyRef Name="spras"/>
+                    <PropertyRef Name="bstyp"/>
+                </Key>
+                <Property Name="DocType" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Purchasing Doc. Type" sap:quickinfo="Purchasing Document Type"/>
+                <Property Name="spras" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Language Key"/>
+                <Property Name="bstyp" Type="Edm.String" Nullable="false" MaxLength="1" sap:display-format="UpperCase" sap:label="Purch. Doc. Category" sap:quickinfo="Purchasing Document Category"/>
+                <Property Name="batxt" Type="Edm.String" MaxLength="20" sap:label="Doc. Type Descript." sap:quickinfo="Short Description of Purchasing Document Type"/>
+            </EntityType>
+            <EntityType Name="zmaterialType" sap:label="material for queqe" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="MaterialType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Material type"/>
+                <Property Name="MaterialDesc" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Material description" sap:quickinfo="Material Description in Uppercase for Matchcodes"/>
+            </EntityType>
+            <EntityType Name="ZMaterial_ValueHelpType" sap:label="Material Value Help" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+            </EntityType>
+            <EntityType Name="zplant_soTrackType" sap:label="value help for plant" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="StorageLocation"/>
+                    <PropertyRef Name="Plant"/>
+                </Key>
+                <Property Name="StorageLocation" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Storage Location" sap:quickinfo="Storage location"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="16" sap:label="Description" sap:quickinfo="Description of Storage Location"/>
+            </EntityType>
+            <EntityType Name="zpurchaseOrder_TracktraceType" sap:label="Purchase order for track trace" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PurchaseOrder"/>
+                </Key>
+                <Property Name="PurchaseOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchasing Document" sap:quickinfo="Purchasing Document Number"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
+                <Property Name="Storage" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Storage location"/>
+                <Property Name="PoQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="Unit" sap:label="Order Quantity" sap:quickinfo="Purchase Order Quantity"/>
+                <Property Name="Unit" Type="Edm.String" MaxLength="3" sap:label="Order Unit" sap:quickinfo="Purchase Order Unit of Measure" sap:semantics="unit-of-measure"/>
+                <Property Name="Vendor" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Vendor" sap:quickinfo="Vendor's account number"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Delivery date" sap:quickinfo="Item delivery date"/>
+            </EntityType>
+            <EntityType Name="zpurorgCompanycodeType" sap:label="Purchase org , Company code" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PurOrg"/>
+                </Key>
+                <Property Name="PurOrg" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Purch. organization" sap:quickinfo="Purchasing organization"/>
+                <Property Name="PurOrgText" Type="Edm.String" MaxLength="20" sap:label="Description" sap:quickinfo="Description of purchasing organization"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+            </EntityType>
+            <EntityType Name="zsalesheaddata_tracktraceType" sap:label="zsalesheaddata tracktrace" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrderType"/>
+                    <PropertyRef Name="Plant"/>
+                    <PropertyRef Name="Sold_Party"/>
+                    <PropertyRef Name="Sales_org"/>
+                    <PropertyRef Name="Chnl_Dis"/>
+                    <PropertyRef Name="Division"/>
+                </Key>
+                <Property Name="SalesOrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Order" sap:quickinfo="Language key for sales document type"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
+                <Property Name="Sold_Party" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Sold To Party" sap:quickinfo="Customer Number"/>
+                <Property Name="Sales_org" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Organization"/>
+                <Property Name="Chnl_Dis" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+                <Property Name="Sold_Party_Text" Type="Edm.String" MaxLength="70" sap:label="Sold To Party Text"/>
+                <Property Name="Patnr_Fn" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Partner Function"/>
+                <Property Name="Partnr_Fn_Text" Type="Edm.String" MaxLength="20" sap:label="Partner Function Text" sap:quickinfo="Name"/>
+                <Property Name="Ship_Party" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Ship To Party" sap:quickinfo="Customer number of business partner"/>
+                <Property Name="Ship_Party_Text" Type="Edm.String" MaxLength="70" sap:label="Ship To Party Text"/>
+                <Property Name="Sales_org_Text" Type="Edm.String" MaxLength="20" sap:label="Sales Organization Text" sap:quickinfo="Name"/>
+                <Property Name="Chnl_Dis_Text" Type="Edm.String" MaxLength="20" sap:label="Distribution Channel Text" sap:quickinfo="Name"/>
+                <Property Name="PlantDesc" Type="Edm.String" MaxLength="30" sap:label="Plant" sap:quickinfo="Name"/>
+                <Property Name="Division_Text" Type="Edm.String" MaxLength="20" sap:label="Division Text" sap:quickinfo="Name"/>
+            </EntityType>
+            <EntityType Name="zsalesorderdetails_soType" sap:label="Detail of sales order for so" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrderType"/>
+                    <PropertyRef Name="SalesOrg"/>
+                    <PropertyRef Name="DistChannel"/>
+                    <PropertyRef Name="Division"/>
+                    <PropertyRef Name="Auart"/>
+                </Key>
+                <Property Name="SalesOrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Language key" sap:quickinfo="Language key for sales document type"/>
+                <Property Name="SalesOrg" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Organization"/>
+                <Property Name="DistChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+                <Property Name="Auart" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Document Type"/>
+                <Property Name="Kopgr" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Screen sequence grp." sap:quickinfo="Screen sequence group for document header &amp; item"/>
+                <Property Name="salesorgText" Type="Edm.String" MaxLength="20" sap:label="Name"/>
+                <Property Name="DistchaText" Type="Edm.String" MaxLength="20" sap:label="Name"/>
+                <Property Name="DivText" Type="Edm.String" MaxLength="20" sap:label="Name"/>
+            </EntityType>
+            <EntityType Name="zsalesorder_tracksoType" sap:label="sales order valuehelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrder"/>
+                </Key>
+                <Property Name="SalesOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Sales document" sap:quickinfo="Sales Document"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="Search term for product proposal"/>
+            </EntityType>
+            <EntityType Name="zsalesorg_trackType" sap:label="salesorg valuehelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrg"/>
+                </Key>
+                <Property Name="SalesOrg" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Organization"/>
+            </EntityType>
+            <EntityType Name="zserialno_grType" sap:label="track trace serial" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="aufnr"/>
+                    <PropertyRef Name="Prod"/>
+                </Key>
+                <Property Name="aufnr" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="Order" sap:quickinfo="Order Number"/>
+                <Property Name="Prod" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="Order" sap:quickinfo="Order Number"/>
+                <Property Name="obk" Type="Edm.Int64" sap:label="Object list" sap:quickinfo="Object list number"/>
+                <Property Name="Serial" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Serial Number"/>
+            </EntityType>
+            <EntityType Name="zsupplier_purorgType" sap:label="supplier pur org comc track trace" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Supplier"/>
+                    <PropertyRef Name="PurchasingOrganization"/>
+                </Key>
+                <Property Name="Supplier" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Vendor" sap:quickinfo="Vendor's account number"/>
+                <Property Name="PurchasingOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Purch. organization" sap:quickinfo="Purchasing organization"/>
+                <Property Name="PurchasingOrganizationName" Type="Edm.String" MaxLength="20" sap:label="Purch. Org. Name" sap:quickinfo="Purchasing Organization Name"/>
+                <Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Purchasing Group"/>
+                <Property Name="PurchasingGroupName" Type="Edm.String" MaxLength="18" sap:label="Purchasing Grp Name" sap:quickinfo="Purchasing Group Name"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+            </EntityType>
+            <EntityType Name="zuom_tracktraceType" sap:label="uom for track trace" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UOM"/>
+                </Key>
+                <Property Name="UOM" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Internal UoM" sap:quickinfo="Unit of Measurement" sap:semantics="unit-of-measure"/>
+            </EntityType>
+            <EntityType Name="zvendor_tracktraceType" sap:label="track trace vendor" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="VendorNo"/>
+                </Key>
+                <Property Name="VendorNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Vendor" sap:quickinfo="Account Number of Vendor or Creditor"/>
+                <Property Name="VendorName" Type="Edm.String" MaxLength="35" sap:label="Name" sap:quickinfo="Name 1"/>
+            </EntityType>
+            <EntityType Name="zvendPurgrpType" sap:label="Vendor , purchaseOrg , compantcode" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PurGrp"/>
+                </Key>
+                <Property Name="PurGrp" Type="Edm.String" Nullable="false" MaxLength="3" sap:display-format="UpperCase" sap:label="Purchasing Group"/>
+                <Property Name="PurGrpText" Type="Edm.String" MaxLength="18" sap:label="Description p. group" sap:quickinfo="Description of purchasing group"/>
+            </EntityType>
+            <EntityContainer Name="ZTRACKTRACE_VALUEHELP_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="zbatch_gr" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zbatch_grType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zcompanycode_value" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zcompanycode_valueType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zcustomer_sotrack" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zcustomer_sotrackType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zdistchannel_sotrack" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zdistchannel_sotrackType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Zdivision_sotrack" EntityType="ZTRACKTRACE_VALUEHELP_SRV.Zdivision_sotrackType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Zdoctype_tracktrace" EntityType="ZTRACKTRACE_VALUEHELP_SRV.Zdoctype_tracktraceType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zmaterial" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zmaterialType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZMaterial_ValueHelp" EntityType="ZTRACKTRACE_VALUEHELP_SRV.ZMaterial_ValueHelpType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zplant_soTrack" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zplant_soTrackType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zpurchaseOrder_Tracktrace" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zpurchaseOrder_TracktraceType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zpurorgCompanycode" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zpurorgCompanycodeType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zsalesheaddata_tracktrace" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zsalesheaddata_tracktraceType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zsalesorderdetails_so" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zsalesorderdetails_soType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zsalesorder_trackso" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zsalesorder_tracksoType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zsalesorg_track" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zsalesorg_trackType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zserialno_gr" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zserialno_grType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zsupplier_purorg" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zsupplier_purorgType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zuom_tracktrace" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zuom_tracktraceType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zvendor_tracktrace" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zvendor_tracktraceType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zvendPurgrp" EntityType="ZTRACKTRACE_VALUEHELP_SRV.zvendPurgrpType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotations Target="ZTRACKTRACE_VALUEHELP_SRV.ZTRACKTRACE_VALUEHELP_SRV_Entities"
+                xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://ingenxsrv:8001/sap/opu/odata/sap/ZTRACKTRACE_VALUEHELP_SRV/$metadata"
+                xmlns:atom="http://www.w3.org/2005/Atom"/>
+                <atom:link rel="latest-version" href="http://ingenxsrv:8001/sap/opu/odata/sap/ZTRACKTRACE_VALUEHELP_SRV/$metadata"
+                    xmlns:atom="http://www.w3.org/2005/Atom"/>
+                </Schema>
+            </edmx:DataServices>
+        </edmx:Edmx>

@@ -6,3 +6,9 @@ GET http://localhost:4004/odata/v4/contract-approval/getContractDetail?Vbeln='40
 
 ####
 GET http://localhost:43697/odata/v4/contract-approval/getAllcontractData
+
+###
+GET http://localhost:4004/odata/v4/contract-approval/getPOData?PurchasingDocumentNumber='4500001212'
+
+###
+GET http://localhost:4004/odata/v4/contract-approval/getPurcahseData

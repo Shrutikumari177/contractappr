@@ -1,0 +1,107 @@
+<mvc:View controllerName="com.ingenx.contractapproval.contractdetailsapproval.controller.POApprovalList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:tnt="sap.tnt"
+    xmlns:ndc="sap.ndc"
+    xmlns:core="sap.ui.core" displayBlock="true">
+    <Page showHeader="false">
+        <ScrollContainer id="boxProduct_ScrollContainer" vertical="true" height="100%">
+            <tnt:ToolHeader id="boxProduct_ProductTableshellLikeToolHeaderOnlyMandatoryControls" class="sapUiTinyMargin">
+                <Title id="boxProduct_Title" textAlign="Center" text="Purchase Order Approval Status List" wrapping="false">
+                    <layoutData>
+                        <OverflowToolbarLayoutData id="boxProduct_OverflowToolbarLayoutData" priority="Disappear" />
+                    </layoutData>
+                </Title>
+                <ToolbarSpacer id="boxProduct_ToolbarSpacer" />
+            </tnt:ToolHeader>
+
+
+
+            <l:VerticalLayout id="boxProduct_VerticalLayout" width="100%">
+                <l:BlockLayout id="boxProduct_BlockLayout" background="Dashboard">
+                    <l:BlockLayoutRow id="boxProduct_BlockLayoutRow">
+                        <l:BlockLayoutCell id="boxProduct_BlockLayoutCell" width="90%">
+                            <ScrollContainer id="headerContainer" width="100%" horizontal="true" vertical="false">
+                                <HBox wrap="Wrap" alignItems="Start" justifyContent="Start">
+
+
+                                    <HBox class="sapUiSmallMarginEnd">
+                                        <Label id="batchLabel" text="Status" visible="true" class="sapUiTinyMargin" design="Bold"/>
+                                        <MultiComboBox id="multiComboLocation"  selectionChange=".onSelectionContractStatus"  showClearIcon="true">
+                                            <core:Item key="isApproved" text="Approved" />
+                                            <core:Item key="isPending" text="Pending" />
+                                            <core:Item key="isRejected" text="Rejected" />
+                                        </MultiComboBox>
+                                    </HBox>
+
+
+
+
+                                </HBox>
+                            </ScrollContainer>
+
+                        </l:BlockLayoutCell>
+
+
+                    </l:BlockLayoutRow>
+
+                    <l:BlockLayoutRow id="boxProduct_BlockLayoutRow2" visible="true">
+                        <l:BlockLayoutCell id="boxProduct_BlockLayoutCell2" width="90%">
+
+                       <Table id="boxProduct_productTypeTable" class="borderedTable" 
+       items="{contractModel>/}" selectionChange="onSelectionChange" 
+       growing="true" growingScrollToLoad="true" showNoData="true">
+    <columns>
+        <Column id="ContApprList__ColumnPurchaseOrder" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Purchase Order" textAlign="Center" />
+        </Column>
+        <Column id="ContApprList__ColumnMaterial" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Material" />
+        </Column>
+        <Column id="ContApprList__ColumnPlant" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Plant" />
+        </Column>
+        <Column id="ContApprList__ColumnPoQuantity" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="PO Quantity" />
+        </Column>
+        <Column id="ContApprList__ColumnVendor" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Vendor" />
+        </Column>
+        <Column id="ContApprList__ColumnVendorName" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Vendor Name" />
+        </Column>
+        <Column id="ContApprList__ColumnDeliveryDate" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Delivery Date" />
+        </Column>
+        <Column id="ContApprList__ColumnStatus" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+            <Label text="Status" />
+        </Column>
+    </columns>
+    <ColumnListItem>
+        <cells>
+            <Text text="{contractModel>PurchaseOrder}" />
+            <Text text="{contractModel>Material}" />
+            <Text text="{contractModel>Plant}" />
+            <Text text="{contractModel>PoQuantity}" />
+            <Text text="{contractModel>Vendor}" />
+            <Text text="{contractModel>VendorName}" />
+            <Text text="{contractModel>DeliveryDate}" />
+            <ObjectStatus text="{contractModel>Status}" state="{
+                        path: 'contractModel>Status',
+                        formatter: '.statusFormatter'
+                    }"/>
+        </cells>
+    </ColumnListItem>
+</Table>
+
+
+                        </l:BlockLayoutCell>
+                    </l:BlockLayoutRow>
+                </l:BlockLayout>
+            </l:VerticalLayout>
+        </ScrollContainer>
+
+    </Page>
+</mvc:View>

@@ -2,6 +2,13 @@ const cds = require('@sap/cds');
 
 module.exports = async (srv) => {
     const externalService = await cds.connect.to('GMS_CONFIG');
+    const ZTRACKTRACE_VALUEHELP_SRV = await cds.connect.to("ZTRACKTRACE_VALUEHELP_SRV");
+    srv.on('READ', 'zpurchaseOrder_Tracktrace', req => ZTRACKTRACE_VALUEHELP_SRV.run(req.query));
+          srv.on('READ', 'zvendor_tracktrace', req => ZTRACKTRACE_VALUEHELP_SRV.run(req.query)); 
+
+    const Z_PURCHASEHEADER_CDS = await cds.connect.to("Z_PURCHASEHEADER_CDS");
+    srv.on('READ', 'Z_Purchaseheader', req => Z_PURCHASEHEADER_CDS.run(req.query));
+    srv.on('READ', 'Z_Purchaseitem', req => Z_PURCHASEHEADER_CDS.run(req.query));
 
     srv.on('READ', 'serviceProfileParametersItems', async (req) => {
         try {
@@ -66,7 +73,7 @@ module.exports = async (srv) => {
     });
 
 
-    
+
     srv.on('getContractDetail', async (req) => {
         const { Vbeln, Material, Redelivery_Point } = req.data;
         const clean = (val) => typeof val === 'string' ? val.trim().replace(/^['"]|['"]$/g, '') : val;
@@ -337,4 +344,128 @@ module.exports = async (srv) => {
         }
 
     });
+
+    srv.on('getPOData', async (req) => {
+        const { PurchasingDocumentNumber } = req.data;
+
+        if (!PurchasingDocumentNumber) {
+            return req.reject(400, 'PurchasingDocumentNumber is mandatory');
+        }
+
+        try {
+            // 1️⃣ Get header + items
+            const query = SELECT.from('Z_Purchaseheader')
+                .columns([
+                    '*',
+                    { ref: ['to_POItem'], expand: ['*'] }
+                ])
+                .where({ PurchasingDocumentNumber });
+
+            const results = await Z_PURCHASEHEADER_CDS.run(query);
+
+            let flatResults = [];
+            results.forEach(header => {
+                if (header.to_POItem && header.to_POItem.length) {
+                    header.to_POItem.forEach(item => {
+                        flatResults.push({
+                            PurchasingDocumentNumber: header.PurchasingDocumentNumber,
+                            CompanyCode: header.CompanyCode,
+                            PurchasingDocumentCategory: header.PurchasingDocumentCategory,
+                            purchasOrderType: header.purchasOrderType,
+                            Bsakz: header.Bsakz,
+                            Loekz: header.Loekz,
+                            Statu: header.Statu,
+                            Aedat: header.Aedat,
+                            Ernam: header.Ernam,
+
+                            ItemNumber: item.ItemNumberofPurchasingDocument,
+                            MaterialNumber: item.MaterialNumber,
+                            Ematn: item.Ematn,
+                            Plant: item.Plant,
+                            StorageLocation: item.StorageLocation,
+                            Netprice: item.Netprice,
+                            Taxamount: item.Taxamount,
+                            NetOdrerValue: item.NetOdrerValue,
+                            DisCountedNetOdrer: item.DisCountedNetOdrer,
+                            DisCountedNetRound: item.DisCountedNetRound
+                        });
+                    });
+                } else {
+                    flatResults.push({
+                        PurchasingDocumentNumber: header.PurchasingDocumentNumber,
+                        CompanyCode: header.CompanyCode,
+                        PurchasingDocumentCategory: header.PurchasingDocumentCategory,
+                        purchasOrderType: header.purchasOrderType,
+                        Bsakz: header.Bsakz,
+                        Loekz: header.Loekz,
+                        Statu: header.Statu,
+                        Aedat: header.Aedat,
+                        Ernam: header.Ernam
+                    });
+                }
+            });
+
+            const queryPO = SELECT.from('zpurchaseOrder_Tracktrace')
+                .columns('*')
+                .where({ PurchaseOrder: PurchasingDocumentNumber });
+
+            const resultPo = await ZTRACKTRACE_VALUEHELP_SRV.run(queryPO);
+
+            let enrichedResults = flatResults.map(row => {
+                const match = resultPo.find(
+                    po => po.PurchaseOrder === row.PurchasingDocumentNumber &&
+                        po.Material === row.MaterialNumber
+                );
+                return match ? { ...row, ...match } : row;
+            });
+
+
+            return enrichedResults;
+
+        } catch (err) {
+            console.error(err);
+            return req.reject(500, 'Failed to fetch PO data');
+        }
+    });
+   srv.on('getPurcahseData', async (req) => {
+    try {
+        const query = SELECT.from('zpurchaseOrder_Tracktrace')
+            .columns('PurchaseOrder', 'Vendor','Material','Plant','PoQuantity','DeliveryDate');
+
+        const resultRes = await ZTRACKTRACE_VALUEHELP_SRV.run(query);
+
+        const uniqueResults = [...new Map(resultRes.map(item => [item.PurchaseOrder, item])).values()];
+
+        // 2. Fetch vendor names for all vendor numbers found
+        const vendorNos = uniqueResults.map(item => item.Vendor).filter(Boolean);
+
+        let vendorNames = [];
+        if (vendorNos.length > 0) {
+            const queryvendor = SELECT.from('zvendor_tracktrace')
+                .columns('VendorNo', 'VendorName')
+                .where({ VendorNo: { in: vendorNos } });
+
+            vendorNames = await ZTRACKTRACE_VALUEHELP_SRV.run(queryvendor);
+        }
+
+        // 3. Enrich results with VendorName
+        const enrichedResults = uniqueResults.map(po => {
+            const vendor = vendorNames.find(v => v.VendorNo === po.Vendor);
+            return {
+                ...po,
+                VendorName: vendor ? vendor.VendorName : ""
+            };
+        });
+
+        return enrichedResults;
+
+    } catch (error) {
+        req.error(500, error);
+        return [];
+    }
+});
+
+
+
+  
 }

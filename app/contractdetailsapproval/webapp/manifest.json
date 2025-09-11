@@ -125,6 +125,12 @@
           "target": [
             "TargetContractApprovalList"
           ]
+        },{
+          "name": "RoutePOApproval",
+          "pattern": "POAppr",
+          "target": [
+            "TargetPOAppr"
+          ]
         }
       ],
       "targets": {
@@ -137,8 +143,12 @@
           "name": "contractApproval"
         },
         "TargetContractApprovalList": {
-          "id": "contractApprovalList",
-          "name": "contractApprovalList"
+          "id": "POApprovalList",
+          "name": "POApprovalList"
+        },
+        "TargetPOAppr": {
+          "id": "POApproval",
+          "name": "POApproval"
         }
       }
     },

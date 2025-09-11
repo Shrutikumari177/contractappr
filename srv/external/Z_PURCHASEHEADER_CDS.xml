@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0"
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+    xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+    xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://ingenxsrv:8001/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value"
+        xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="Z_PURCHASEHEADER_CDS" xml:lang="en" sap:schema-version="1"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Z_PurchaseheaderType" sap:label="Purchase Header" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PurchasingDocumentNumber"/>
+                </Key>
+                <Property Name="PurchasingDocumentNumber" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchasing Document" sap:quickinfo="Purchasing Document Number"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="PurchasingDocumentCategory" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Purch. Doc. Category" sap:quickinfo="Purchasing Document Category"/>
+                <Property Name="purchasOrderType" Type="Edm.String" MaxLength="21"/>
+                <Property Name="Bsakz" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Control indicator" sap:quickinfo="Control indicator for purchasing document type"/>
+                <Property Name="Loekz" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Deletion indicator" sap:quickinfo="Deletion indicator in purchasing document"/>
+                <Property Name="Statu" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Status" sap:quickinfo="Status of Purchasing Document"/>
+                <Property Name="Aedat" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Created on" sap:quickinfo="Date on which the record was created"/>
+                <Property Name="Ernam" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created by" sap:quickinfo="Name of Person who Created the Object"/>
+                <NavigationProperty Name="to_POItem" Relationship="Z_PURCHASEHEADER_CDS.assoc_B92854EB94DC06D494E8DCE1AA7554BD" FromRole="FromRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD" ToRole="ToRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD"/>
+            </EntityType>
+            <EntityType Name="Z_PurchaseitemType" sap:label="Purchase Item" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PurchasingDocumentNumber"/>
+                    <PropertyRef Name="ItemNumberofPurchasingDocument"/>
+                </Key>
+                <Property Name="PurchasingDocumentNumber" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchasing Document" sap:quickinfo="Purchasing Document Number"/>
+                <Property Name="ItemNumberofPurchasingDocument" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="NonNegative" sap:label="Item" sap:quickinfo="Item Number of Purchasing Document"/>
+                <Property Name="Loekz" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Deletion indicator" sap:quickinfo="Deletion indicator in purchasing document"/>
+                <Property Name="RFQstatus" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="RFQ status"/>
+                <Property Name="Aedat" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Last Changed on" sap:quickinfo="Purchasing Document Item Change Date"/>
+                <Property Name="MaterialNumber" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="Ematn" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material number"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
+                <Property Name="StorageLocation" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Storage location"/>
+                <Property Name="Netprice" Type="Edm.Decimal" Precision="12" Scale="3" sap:label="Net Order Price" sap:quickinfo="Net Price in Purchasing Document (in Document Currency)"/>
+                <Property Name="Taxamount" Type="Edm.Double"/>
+                <Property Name="NetOdrerValue" Type="Edm.Decimal" Precision="14" Scale="3" sap:label="Net Order Value" sap:quickinfo="Net Order Value in PO Currency"/>
+                <Property Name="DisCountedNetOdrer" Type="Edm.Double"/>
+                <Property Name="DisCountedNetRound" Type="Edm.Int32"/>
+                <NavigationProperty Name="to_POHdr" Relationship="Z_PURCHASEHEADER_CDS.assoc_80F20B1499BF3D4EE34D21191859C77D" FromRole="FromRole_assoc_80F20B1499BF3D4EE34D21191859C77D" ToRole="ToRole_assoc_80F20B1499BF3D4EE34D21191859C77D"/>
+            </EntityType>
+            <Association Name="assoc_B92854EB94DC06D494E8DCE1AA7554BD" sap:content-version="1">
+                <End Type="Z_PURCHASEHEADER_CDS.Z_PurchaseheaderType" Multiplicity="1" Role="FromRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="Z_PURCHASEHEADER_CDS.Z_PurchaseitemType" Multiplicity="*" Role="ToRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD">
+                        <PropertyRef Name="PurchasingDocumentNumber"/>
+                    </Principal>
+                    <Dependent Role="ToRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD">
+                        <PropertyRef Name="PurchasingDocumentNumber"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_80F20B1499BF3D4EE34D21191859C77D" sap:content-version="1">
+                <End Type="Z_PURCHASEHEADER_CDS.Z_PurchaseitemType" Multiplicity="1" Role="FromRole_assoc_80F20B1499BF3D4EE34D21191859C77D">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="Z_PURCHASEHEADER_CDS.Z_PurchaseheaderType" Multiplicity="1" Role="ToRole_assoc_80F20B1499BF3D4EE34D21191859C77D"/>
+            </Association>
+            <EntityContainer Name="Z_PURCHASEHEADER_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="Z_Purchaseheader" EntityType="Z_PURCHASEHEADER_CDS.Z_PurchaseheaderType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Z_Purchaseitem" EntityType="Z_PURCHASEHEADER_CDS.Z_PurchaseitemType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_80F20B1499BF3D4EE34D21191859C77D" Association="Z_PURCHASEHEADER_CDS.assoc_80F20B1499BF3D4EE34D21191859C77D" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_Purchaseitem" Role="FromRole_assoc_80F20B1499BF3D4EE34D21191859C77D"/>
+                    <End EntitySet="Z_Purchaseheader" Role="ToRole_assoc_80F20B1499BF3D4EE34D21191859C77D"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_B92854EB94DC06D494E8DCE1AA7554BD" Association="Z_PURCHASEHEADER_CDS.assoc_B92854EB94DC06D494E8DCE1AA7554BD" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_Purchaseheader" Role="FromRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD"/>
+                    <End EntitySet="Z_Purchaseitem" Role="ToRole_assoc_B92854EB94DC06D494E8DCE1AA7554BD"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="Z_PURCHASEHEADER_CDS.Z_PURCHASEHEADER_CDS_Entities"
+                xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://ingenxsrv:8001/sap/opu/odata/sap/Z_PURCHASEHEADER_CDS/$metadata"
+                xmlns:atom="http://www.w3.org/2005/Atom"/>
+                <atom:link rel="latest-version" href="http://ingenxsrv:8001/sap/opu/odata/sap/Z_PURCHASEHEADER_CDS/$metadata"
+                    xmlns:atom="http://www.w3.org/2005/Atom"/>
+                </Schema>
+            </edmx:DataServices>
+        </edmx:Edmx>
